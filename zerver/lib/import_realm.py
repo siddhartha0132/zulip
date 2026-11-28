@@ -695,6 +695,10 @@ def fix_message_edit_history(
         edit_history = orjson.loads(edit_history_json)
         for edit_history_message_dict in edit_history:
             edit_history_message_dict["user_id"] = user_id_map[edit_history_message_dict["user_id"]]
+            if "revision_deleted_by" in edit_history_message_dict:
+                edit_history_message_dict["revision_deleted_by"] = user_id_map[
+                    edit_history_message_dict["revision_deleted_by"]
+                ]
 
         fix_message_content_attributes(
             realm,
